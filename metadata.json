@@ -1,0 +1,6 @@
+{
+  "name": "Bubble Bobble 1986 經典泡泡龍",
+  "description": "經典泡泡龍（Bubble Bobble 1986）單機網頁版，具備小恐龍吐泡泡困怪、踩破泡泡擊破怪物掉落水果得分、關卡難度晉級及 8-bit 復古音效。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
