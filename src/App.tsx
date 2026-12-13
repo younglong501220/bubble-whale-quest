@@ -5,7 +5,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { Volume2, VolumeX, Pause, Play, RotateCcw, Monitor, Trophy, Heart } from 'lucide-react';
-import { BubbleBobbleGame } from './components/BubbleBobbleGame';
+import { BubbleWhaleGame } from './components/BubbleWhaleGame';
 import { VirtualControls } from './components/VirtualControls';
 import { toggleMute, getMuted, startBgm } from './audio';
 
@@ -14,7 +14,7 @@ export default function App() {
   const [round, setRound] = useState<number>(1);
   const [lives, setLives] = useState<number>(3);
   const [highScore, setHighScore] = useState<number>(() => {
-    const saved = localStorage.getItem('bubble_bobble_high_score');
+    const saved = (localStorage.getItem('bubble_whale_high_score') ?? localStorage.getItem('bubble_bobble_high_score'));
     return saved ? parseInt(saved, 10) || 0 : 0;
   });
   const [isPaused, setIsPaused] = useState<boolean>(false);
@@ -39,7 +39,7 @@ export default function App() {
   useEffect(() => {
     if (score > highScore) {
       setHighScore(score);
-      localStorage.setItem('bubble_bobble_high_score', score.toString());
+      localStorage.setItem('bubble_whale_high_score', score.toString());
     }
   }, [score, highScore]);
 
@@ -89,10 +89,10 @@ export default function App() {
       {/* Title & Arcade Header */}
       <div className="text-center mb-4">
         <h1 className="text-xl sm:text-2xl font-arcade text-emerald-400 tracking-wider drop-shadow-[0_0_12px_rgba(52,211,153,0.8)]">
-          BUBBLE BOBBLE
+          BUBBLE WHALE
         </h1>
         <p className="text-[10px] sm:text-xs font-retro text-neutral-400 mt-1 tracking-widest">
-          1986 TAITO CLASSIC RETRO ARCADE
+          RETRO ARCADE · 泡泡小鯨大冒險
         </p>
       </div>
 
@@ -185,7 +185,7 @@ export default function App() {
 
         {/* Game Screen Canvas */}
         <div className="w-full flex justify-center bg-black py-2">
-          <BubbleBobbleGame
+          <BubbleWhaleGame
             score={score}
             setScore={setScore}
             round={round}

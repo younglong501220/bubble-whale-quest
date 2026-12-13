@@ -1,4 +1,4 @@
-// Web Audio API 8-bit sound generator & Bubble Bobble melody synthesizer
+// Web Audio API 8-bit sound generator & original melody synthesizer
 
 let audioCtx: AudioContext | null = null;
 let isMuted = false;
@@ -134,7 +134,7 @@ export function playSound(type: 'jump' | 'shoot' | 'pop' | 'fruit' | 'hit' | 'ro
   }
 }
 
-// 8-bit Bubble Bobble theme snippet synthesizer
+// 8-bit original theme snippet synthesizer
 // Upbeat classic arcade melody
 const BGM_NOTES = [
   // Measure 1

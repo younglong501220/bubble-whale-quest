@@ -12,7 +12,7 @@ import {
 import { getLevelConfig, CANVAS_WIDTH, CANVAS_HEIGHT } from '../levels';
 import { playSound } from '../audio';
 
-interface BubbleBobbleGameProps {
+interface BubbleWhaleGameProps {
   score: number;
   setScore: React.Dispatch<React.SetStateAction<number>>;
   round: number;
@@ -63,7 +63,7 @@ const FRUIT_TYPES: { type: FruitType; points: number }[] = [
   { type: 'diamond', points: 2000 },
 ];
 
-export const BubbleBobbleGame: React.FC<BubbleBobbleGameProps> = ({
+export const BubbleWhaleGame: React.FC<BubbleWhaleGameProps> = ({
   score,
   setScore,
   round,
@@ -808,7 +808,7 @@ export const BubbleBobbleGame: React.FC<BubbleBobbleGameProps> = ({
         ctx.restore();
       }
 
-      // Render Player (Bub)
+      // Render Player (little whale)
       const player = playerRef.current;
       const isInvincible = player.invincibleTimer > 0;
       const flickerSkip = isInvincible && Math.floor(player.invincibleTimer / 4) % 2 === 0;
@@ -818,20 +818,20 @@ export const BubbleBobbleGame: React.FC<BubbleBobbleGameProps> = ({
         ctx.translate(player.x + player.w / 2, player.y + player.h / 2);
         if (player.facing === -1) ctx.scale(-1, 1);
 
-        // Body (Green dragon)
-        ctx.fillStyle = '#2ddc34';
+        // Body (lavender whale)
+        ctx.fillStyle = '#8f7dff';
         ctx.beginPath();
         ctx.roundRect(-13, -13, 26, 26, 8);
         ctx.fill();
 
-        // Belly (Light cream/yellow)
-        ctx.fillStyle = '#fff59d';
+        // Belly (white)
+        ctx.fillStyle = '#f4f0ff';
         ctx.beginPath();
         ctx.ellipse(3, 4, 6, 8, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Dorsal spikes (Orange spines)
-        ctx.fillStyle = '#ff6d00';
+        // Dorsal fin (pink)
+        ctx.fillStyle = '#ff7eb6';
         ctx.beginPath();
         ctx.moveTo(-13, -7);
         ctx.lineTo(-17, -3);
@@ -842,7 +842,7 @@ export const BubbleBobbleGame: React.FC<BubbleBobbleGameProps> = ({
         ctx.fill();
 
         // Tail
-        ctx.fillStyle = '#2ddc34';
+        ctx.fillStyle = '#8f7dff';
         ctx.beginPath();
         ctx.moveTo(-12, 6);
         ctx.quadraticCurveTo(-18, 12, -14, 14);
