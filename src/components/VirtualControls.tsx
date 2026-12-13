@@ -39,7 +39,7 @@ export const VirtualControls: React.FC<VirtualControlsProps> = ({
   return (
     <div id="virtual-controls" className="w-full max-w-[640px] px-2 py-3 select-none touch-none">
       {/* Quick utility bar for touch */}
-      <div className="flex justify-between items-center mb-2 px-1 text-xs text-neutral-400">
+      <div data-lf="hide" className="flex justify-between items-center mb-2 px-1 text-xs text-neutral-400">
         <span className="font-arcade text-[10px] text-emerald-400 tracking-wider">TOUCH CONTROLS</span>
         <div className="flex gap-2">
           <button
@@ -64,7 +64,7 @@ export const VirtualControls: React.FC<VirtualControlsProps> = ({
       </div>
 
       {/* Main D-pad & Action Buttons */}
-      <div className="flex justify-between items-center gap-4 bg-neutral-900/90 p-3 rounded-2xl border-2 border-neutral-800 shadow-xl backdrop-blur-sm">
+      <div data-lf="controls" className="flex justify-between items-center gap-4 bg-neutral-900/90 p-3 rounded-2xl border-2 border-neutral-800 shadow-xl backdrop-blur-sm">
         {/* D-Pad (Left, Right) */}
         <div className="flex items-center gap-3">
           <button

@@ -98,8 +98,10 @@ export default function App() {
 
       {/* Main Arcade Frame */}
       <div className="w-full max-w-[660px] flex flex-col items-center">
+        {/* 手機上：分數列、工具列、遊戲畫面、觸控按鈕一起縮放到一屏內 */}
+        <div data-fit="block" className="w-full flex flex-col items-center">
         {/* Top Status Bar (Score, Round, Lives, High Score) */}
-        <div className="w-full bg-[#181a26] border-2 border-neutral-700 rounded-t-xl px-4 py-2.5 flex items-center justify-between shadow-lg text-[11px] sm:text-[13px] font-arcade">
+        <div data-lf="keep" className="w-full bg-[#181a26] border-2 border-neutral-700 rounded-t-xl px-4 py-2.5 flex items-center justify-between shadow-lg text-[11px] sm:text-[13px] font-arcade">
           <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
             <div>
               <span className="text-neutral-400 text-[9px] block sm:inline mr-1">1UP:</span>
@@ -130,7 +132,7 @@ export default function App() {
         </div>
 
         {/* Toolbar (Audio, CRT, Pause, Reset) */}
-        <div className="w-full bg-[#11131c] border-x-2 border-b-2 border-neutral-700 px-3 py-1.5 flex items-center justify-between text-xs text-neutral-300">
+        <div data-lf="keep" className="w-full bg-[#11131c] border-x-2 border-b-2 border-neutral-700 px-3 py-1.5 flex items-center justify-between text-xs text-neutral-300">
           <div className="flex items-center gap-2">
             <button
               id="audio-toggle-btn"
@@ -184,7 +186,7 @@ export default function App() {
         </div>
 
         {/* Game Screen Canvas */}
-        <div className="w-full flex justify-center bg-black py-2">
+        <div data-lf="frame" className="w-full flex justify-center bg-black py-2">
           <BubbleWhaleGame
             score={score}
             setScore={setScore}
@@ -212,6 +214,8 @@ export default function App() {
           isPaused={isPaused}
           gameOver={gameOver}
         />
+
+        </div>
 
         {/* Instructions & Game Guide */}
         <div className="w-full bg-[#141622] border-2 border-neutral-800 rounded-xl p-4 mt-2 text-center text-xs text-neutral-400 shadow-inner">
